@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.ts"
+    }
+  ],
+  "env": {
+    "DATABASE_URL": "@database_url",
+    "REDIS_URL": "@redis_url",
+    "TRTC_APP_ID": "@trtc_app_id",
+    "TRTC_SECRET_KEY": "@trtc_secret_key",
+    "TIM_APP_ID": "@tim_app_id",
+    "TIM_SECRET_KEY": "@tim_secret_key",
+    "JWT_SECRET": "@jwt_secret"
+  }
+}

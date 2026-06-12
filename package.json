@@ -1,0 +1,26 @@
+{
+  "name": "private-screening",
+  "version": "0.1.0",
+  "private": true,
+  "description": "多人同步观影平台 - Monorepo",
+  "scripts": {
+    "dev:web": "pnpm --filter @private-screening/web dev",
+    "dev:api": "pnpm --filter @private-screening/api dev",
+    "build": "pnpm --filter @private-screening/shared build && pnpm --filter @private-screening/web build && pnpm --filter @private-screening/api build",
+    "build:web": "pnpm --filter @private-screening/web build",
+    "build:api": "pnpm --filter @private-screening/api build",
+    "build:shared": "pnpm --filter @private-screening/shared build",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "clean": "pnpm -r exec rm -rf dist node_modules"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@9.15.4",
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "typescript": "^5.7.3"
+  }
+}
